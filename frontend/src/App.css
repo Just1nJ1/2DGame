@@ -1,0 +1,355 @@
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.game-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 15px 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.game-header h1 {
+    color: #fff;
+    font-size: 24px;
+    margin: 0;
+}
+
+.status {
+    font-size: 14px;
+}
+
+.connected {
+    color: #32cd32;
+}
+
+.disconnected {
+    color: #dc143c;
+}
+
+.health-display {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 8px 16px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+}
+
+.controls-info {
+    display: flex;
+    gap: 15px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.controls-info span {
+    padding: 5px 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.grass-info {
+    color: #32cd32 !important;
+}
+
+.canvas-container {
+    position: relative;
+    border: 4px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+canvas {
+    display: block;
+}
+
+.death-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.death-message {
+    text-align: center;
+    color: #fff;
+}
+
+.death-message h2 {
+    font-size: 48px;
+    color: #dc143c;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(220, 20, 60, 0.5);
+}
+
+.death-message button {
+    padding: 15px 40px;
+    font-size: 18px;
+    background: #32cd32;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.death-message button:hover {
+    background: #228b22;
+    transform: scale(1.05);
+}
+
+.game-footer {
+    margin-top: 20px;
+    padding: 15px 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    max-width: 800px;
+    text-align: center;
+}
+
+.game-footer p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.game-footer strong {
+    color: #32cd32;
+}
+
+/* Start Screen Styles */
+.start-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    text-align: center;
+    padding: 40px;
+}
+
+.game-title {
+    font-size: 56px;
+    color: #fff;
+    margin-bottom: 20px;
+    text-shadow:
+        0 0 20px rgba(50, 205, 50, 0.5),
+        0 0 40px rgba(50, 205, 50, 0.3);
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow:
+            0 0 20px rgba(50, 205, 50, 0.5),
+            0 0 40px rgba(50, 205, 50, 0.3);
+    }
+    to {
+        text-shadow:
+            0 0 30px rgba(50, 205, 50, 0.8),
+            0 0 60px rgba(50, 205, 50, 0.5);
+    }
+}
+
+.game-description {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 30px 50px;
+    margin-bottom: 40px;
+    backdrop-filter: blur(10px);
+}
+
+.game-description p {
+    color: #ccc;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #fff;
+    font-size: 16px;
+}
+
+.feature-icon {
+    font-size: 24px;
+}
+
+.play-button {
+    padding: 20px 60px;
+    font-size: 24px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #32cd32 0%, #228b22 100%);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(50, 205, 50, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.play-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(50, 205, 50, 0.5);
+    background: linear-gradient(135deg, #3de03d 0%, #2ca32c 100%);
+}
+
+.play-button:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* Username Input Styles */
+.username-input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 10px;
+}
+
+.username-label {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.username-input {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: 2px solid rgba(50, 205, 50, 0.5);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    text-align: center;
+    width: 250px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.username-input:focus {
+    border-color: #32cd32;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 20px rgba(50, 205, 50, 0.3);
+}
+
+.username-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Game Content Layout */
+.game-content {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* Scoreboard Styles */
+.scoreboard {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+    min-width: 180px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.scoreboard h3 {
+    color: #fff;
+    font-size: 16px;
+    margin: 0 0 15px 0;
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.scoreboard-section {
+    margin-bottom: 15px;
+}
+
+.scoreboard-section:last-child {
+    margin-bottom: 0;
+}
+
+.scoreboard-section h4 {
+    color: #aaa;
+    font-size: 12px;
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.scoreboard-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    margin: 4px 0;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.scoreboard-entry.player {
+    background: rgba(65, 105, 225, 0.3);
+    border-left: 3px solid #4169e1;
+}
+
+.scoreboard-entry.player.current-player {
+    background: rgba(65, 105, 225, 0.5);
+    border-left: 3px solid #fff;
+}
+
+.scoreboard-entry.enemy {
+    background: rgba(220, 20, 60, 0.3);
+    border-left: 3px solid #dc143c;
+}
+
+.entry-name {
+    color: #fff;
+    font-weight: 500;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.entry-health {
+    color: #32cd32;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.scoreboard-empty {
+    color: #666;
+    font-size: 12px;
+    font-style: italic;
+    padding: 5px 10px;
+}

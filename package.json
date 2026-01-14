@@ -1,0 +1,16 @@
+{
+    "name": "2d-shooting-game",
+    "version": "1.0.0",
+    "description": "2D Top-Down Shooting Game with grass stealth mechanics",
+    "scripts": {
+        "install:backend": "cd backend && /testbed/.venv/bin/pip install -r requirements.txt",
+        "install:frontend": "cd frontend && npm install",
+        "start:backend": "cd backend && /testbed/.venv/bin/python main.py",
+        "start:frontend": "cd frontend && BROWSER=none npm start",
+        "prestart": "npm run install:backend && npm run install:frontend && echo '\\n========================================\\n  Starting 2D Shooting Game...\\n  Frontend URL: http://localhost:3000\\n  Backend URL: http://localhost:8000\\n========================================'",
+        "start": "concurrently --kill-others --names \"BACKEND,FRONTEND\" --prefix-colors \"yellow,cyan\" \"npm run start:backend\" \"npm run start:frontend\""
+    },
+    "dependencies": {
+        "concurrently": "^8.2.2"
+    }
+}
